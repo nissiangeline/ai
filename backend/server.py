@@ -371,6 +371,71 @@ TRAINS_DATA = [
             Station(code="NGP", name="Nagpur", arrival_time="05:15", departure_time="05:25", day=2),
             Station(code="NDLS", name="New Delhi", arrival_time="09:35", day=2)
         ]
+    ),
+    Train(
+        id="14",
+        train_number="12704",
+        train_name="Falaknuma Express",
+        source="Kolkata",
+        destination="Hyderabad",
+        departure_time="19:55",
+        arrival_time="22:00",
+        duration="26h 05m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=70, price=2200),
+            TrainClass(name="3rd AC", code="3A", available_seats=100, price=1500),
+            TrainClass(name="Sleeper", code="SL", available_seats=140, price=650)
+        ],
+        route=[
+            Station(code="HWH", name="Kolkata", departure_time="19:55", day=1),
+            Station(code="BBS", name="Bhubaneswar", arrival_time="03:20", departure_time="03:30", day=2),
+            Station(code="BZA", name="Vijayawada", arrival_time="14:15", departure_time="14:25", day=2),
+            Station(code="HYB", name="Hyderabad", arrival_time="22:00", day=2)
+        ]
+    ),
+    Train(
+        id="15",
+        train_number="18645",
+        train_name="East Coast Express",
+        source="Hyderabad",
+        destination="Kolkata",
+        departure_time="05:50",
+        arrival_time="09:20",
+        duration="27h 30m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=65, price=2100),
+            TrainClass(name="3rd AC", code="3A", available_seats=95, price=1450),
+            TrainClass(name="Sleeper", code="SL", available_seats=130, price=625)
+        ],
+        route=[
+            Station(code="HYB", name="Hyderabad", departure_time="05:50", day=1),
+            Station(code="BZA", name="Vijayawada", arrival_time="12:40", departure_time="12:50", day=1),
+            Station(code="BBS", name="Bhubaneswar", arrival_time="23:15", departure_time="23:25", day=1),
+            Station(code="HWH", name="Kolkata", arrival_time="09:20", day=2)
+        ]
+    ),
+    Train(
+        id="16",
+        train_number="12841",
+        train_name="Coromandel Express",
+        source="Kolkata",
+        destination="Chennai Central",
+        departure_time="14:15",
+        arrival_time="04:45",
+        duration="14h 30m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=40, price=3200),
+            TrainClass(name="2nd AC", code="2A", available_seats=75, price=2100),
+            TrainClass(name="3rd AC", code="3A", available_seats=105, price=1450)
+        ],
+        route=[
+            Station(code="HWH", name="Kolkata", departure_time="14:15", day=1),
+            Station(code="BBS", name="Bhubaneswar", arrival_time="21:00", departure_time="21:10", day=1),
+            Station(code="MAS", name="Chennai Central", arrival_time="04:45", day=2)
+        ]
     )
 ]
 
