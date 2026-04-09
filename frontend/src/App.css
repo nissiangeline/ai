@@ -1,34 +1,68 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Hero Background Elements */
+.hero-bg {
+  position: relative;
+  overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.floating-shape {
+  position: absolute;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  opacity: 0.05;
+  animation: float 10s ease-in-out infinite;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.floating-shape:nth-child(1) {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #3BAFDA 0%, #0B1F3A 100%);
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
 }
 
-.App-link {
-    color: #61dafb;
+.floating-shape:nth-child(2) {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #0B1F3A 0%, #3BAFDA 100%);
+  bottom: -50px;
+  right: -50px;
+  animation-delay: 2s;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.floating-shape:nth-child(3) {
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, #3BAFDA 0%, #0B1F3A 100%);
+  top: 50%;
+  right: 10%;
+  animation-delay: 4s;
+}
+
+/* Train card hover effect */
+.train-card {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.train-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Package card hover effect */
+.package-card {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.package-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Service icon hover */
+.service-icon {
+  transition: transform 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+.service-icon:hover {
+  transform: scale(1.1);
 }

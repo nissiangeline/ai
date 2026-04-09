@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,9 +6,9 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, time
 
 
 ROOT_DIR = Path(__file__).parent
@@ -27,44 +27,365 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+class Station(BaseModel):
+    code: str
+    name: str
+    arrival_time: Optional[str] = None
+    departure_time: Optional[str] = None
+    day: int = 1
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class TrainClass(BaseModel):
+    name: str
+    code: str
+    available_seats: int
+    price: float
 
-# Add your routes to the router instead of directly to app
+class Train(BaseModel):
+    id: str
+    train_number: str
+    train_name: str
+    source: str
+    destination: str
+    departure_time: str
+    arrival_time: str
+    duration: str
+    days: List[str]
+    classes: List[TrainClass]
+    route: List[Station]
+
+class HolidayPackage(BaseModel):
+    id: str
+    destination: str
+    description: str
+    duration: str
+    price: str
+    image: str
+
+class BookingRequest(BaseModel):
+    train_id: str
+    passenger_name: str
+    age: int
+    gender: str
+    class_code: str
+    seat_number: str
+    from_station: str
+    to_station: str
+    journey_date: str
+
+class BookingResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    booking_id: str
+    pnr: str
+    status: str
+    train_number: str
+    train_name: str
+    passenger_name: str
+    class_code: str
+    seat_number: str
+    from_station: str
+    to_station: str
+    journey_date: str
+    booking_time: str
+
+# Static train data
+TRAINS_DATA = [
+    Train(
+        id="1",
+        train_number="12301",
+        train_name="Howrah Rajdhani Express",
+        source="New Delhi",
+        destination="Howrah",
+        departure_time="17:00",
+        arrival_time="09:55",
+        duration="16h 55m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=45, price=3500),
+            TrainClass(name="2nd AC", code="2A", available_seats=82, price=2300),
+            TrainClass(name="3rd AC", code="3A", available_seats=120, price=1600)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="17:00", day=1),
+            Station(code="CNB", name="Kanpur Central", arrival_time="23:10", departure_time="23:15", day=1),
+            Station(code="ALD", name="Allahabad", arrival_time="01:30", departure_time="01:35", day=2),
+            Station(code="MGS", name="Mughal Sarai", arrival_time="03:45", departure_time="03:55", day=2),
+            Station(code="HWH", name="Howrah", arrival_time="09:55", day=2)
+        ]
+    ),
+    Train(
+        id="2",
+        train_number="12951",
+        train_name="Mumbai Rajdhani Express",
+        source="New Delhi",
+        destination="Mumbai Central",
+        departure_time="16:35",
+        arrival_time="08:35",
+        duration="16h 00m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=38, price=4200),
+            TrainClass(name="2nd AC", code="2A", available_seats=68, price=2800),
+            TrainClass(name="3rd AC", code="3A", available_seats=95, price=1900)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="16:35", day=1),
+            Station(code="SWM", name="Sawai Madhopur", arrival_time="21:35", departure_time="21:40", day=1),
+            Station(code="KOTA", name="Kota", arrival_time="23:25", departure_time="23:35", day=1),
+            Station(code="RTM", name="Ratlam", arrival_time="03:15", departure_time="03:20", day=2),
+            Station(code="BRC", name="Vadodara", arrival_time="06:15", departure_time="06:20", day=2),
+            Station(code="MMCT", name="Mumbai Central", arrival_time="08:35", day=2)
+        ]
+    ),
+    Train(
+        id="3",
+        train_number="22301",
+        train_name="Vande Bharat Express",
+        source="New Delhi",
+        destination="Varanasi",
+        departure_time="06:00",
+        arrival_time="14:00",
+        duration="8h 00m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="Executive Chair Car", code="EC", available_seats=28, price=3200),
+            TrainClass(name="Chair Car", code="CC", available_seats=52, price=2100)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="06:00", day=1),
+            Station(code="CNB", name="Kanpur Central", arrival_time="10:15", departure_time="10:20", day=1),
+            Station(code="BSB", name="Varanasi", arrival_time="14:00", day=1)
+        ]
+    ),
+    Train(
+        id="4",
+        train_number="12002",
+        train_name="Bhopal Shatabdi Express",
+        source="New Delhi",
+        destination="Bhopal",
+        departure_time="06:15",
+        arrival_time="13:45",
+        duration="7h 30m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="Executive Chair Car", code="EC", available_seats=25, price=1800),
+            TrainClass(name="Chair Car", code="CC", available_seats=60, price=1200)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="06:15", day=1),
+            Station(code="AGC", name="Agra Cantt", arrival_time="08:35", departure_time="08:40", day=1),
+            Station(code="GWL", name="Gwalior", arrival_time="10:05", departure_time="10:10", day=1),
+            Station(code="BPL", name="Bhopal", arrival_time="13:45", day=1)
+        ]
+    ),
+    Train(
+        id="5",
+        train_number="12430",
+        train_name="Lucknow AC SF Express",
+        source="New Delhi",
+        destination="Lucknow",
+        departure_time="22:15",
+        arrival_time="06:10",
+        duration="7h 55m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=74, price=1400),
+            TrainClass(name="3rd AC", code="3A", available_seats=105, price=980),
+            TrainClass(name="Sleeper", code="SL", available_seats=145, price=450)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="22:15", day=1),
+            Station(code="MB", name="Moradabad", arrival_time="01:10", departure_time="01:15", day=2),
+            Station(code="BE", name="Bareilly", arrival_time="03:00", departure_time="03:05", day=2),
+            Station(code="LKO", name="Lucknow", arrival_time="06:10", day=2)
+        ]
+    ),
+    Train(
+        id="6",
+        train_number="12009",
+        train_name="Shatabdi Express",
+        source="New Delhi",
+        destination="Kalka",
+        departure_time="07:40",
+        arrival_time="11:40",
+        duration="4h 00m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="Executive Chair Car", code="EC", available_seats=22, price=950),
+            TrainClass(name="Chair Car", code="CC", available_seats=58, price=620)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="07:40", day=1),
+            Station(code="PNP", name="Panipat", arrival_time="09:00", departure_time="09:02", day=1),
+            Station(code="UMB", name="Ambala Cantt", arrival_time="10:20", departure_time="10:22", day=1),
+            Station(code="KLK", name="Kalka", arrival_time="11:40", day=1)
+        ]
+    ),
+    Train(
+        id="7",
+        train_number="12259",
+        train_name="Duronto Express",
+        source="New Delhi",
+        destination="Sealdah",
+        departure_time="16:25",
+        arrival_time="07:55",
+        duration="15h 30m",
+        days=["Mon", "Wed", "Fri"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=42, price=3800),
+            TrainClass(name="2nd AC", code="2A", available_seats=78, price=2500),
+            TrainClass(name="3rd AC", code="3A", available_seats=110, price=1750)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="16:25", day=1),
+            Station(code="CNB", name="Kanpur Central", arrival_time="22:35", departure_time="22:40", day=1),
+            Station(code="ALD", name="Allahabad", arrival_time="01:10", departure_time="01:15", day=2),
+            Station(code="SDAH", name="Sealdah", arrival_time="07:55", day=2)
+        ]
+    ),
+    Train(
+        id="8",
+        train_number="12303",
+        train_name="Poorva Express",
+        source="New Delhi",
+        destination="Howrah",
+        departure_time="16:35",
+        arrival_time="11:20",
+        duration="18h 45m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=65, price=2100),
+            TrainClass(name="3rd AC", code="3A", available_seats=98, price=1450),
+            TrainClass(name="Sleeper", code="SL", available_seats=135, price=625)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="16:35", day=1),
+            Station(code="CNB", name="Kanpur Central", arrival_time="23:15", departure_time="23:25", day=1),
+            Station(code="ALD", name="Allahabad", arrival_time="02:15", departure_time="02:25", day=2),
+            Station(code="MGS", name="Mughal Sarai", arrival_time="04:45", departure_time="05:00", day=2),
+            Station(code="HWH", name="Howrah", arrival_time="11:20", day=2)
+        ]
+    )
+]
+
+PACKAGES_DATA = [
+    HolidayPackage(
+        id="1",
+        destination="Golden Triangle Tour",
+        description="Experience Delhi, Agra & Jaipur's majestic heritage",
+        duration="5 Days / 4 Nights",
+        price="Starting from ₹25,999",
+        image="https://images.unsplash.com/photo-1567255097545-018d2b9c414c?w=800&q=85"
+    ),
+    HolidayPackage(
+        id="2",
+        destination="Kerala Backwaters",
+        description="Serene houseboat journey through lush landscapes",
+        duration="6 Days / 5 Nights",
+        price="Starting from ₹32,999",
+        image="https://images.unsplash.com/photo-1694783079572-eaeff4bee78b?w=800&q=85"
+    ),
+    HolidayPackage(
+        id="3",
+        destination="Goa Beach Getaway",
+        description="Sun, sand, and unforgettable coastal charm",
+        duration="4 Days / 3 Nights",
+        price="Starting from ₹18,999",
+        image="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=85"
+    ),
+    HolidayPackage(
+        id="4",
+        destination="Himachal Adventure",
+        description="Mountain trails and breathtaking valley views",
+        duration="7 Days / 6 Nights",
+        price="Starting from ₹38,999",
+        image="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&q=85"
+    ),
+    HolidayPackage(
+        id="5",
+        destination="Rajasthan Royal Tour",
+        description="Discover palaces, forts, and desert landscapes",
+        duration="8 Days / 7 Nights",
+        price="Starting from ₹45,999",
+        image="https://images.unsplash.com/photo-1603262110119-2d5e1f46bc7e?w=800&q=85"
+    ),
+    HolidayPackage(
+        id="6",
+        destination="Darjeeling Tea Gardens",
+        description="Rolling hills, tea estates, and mountain railways",
+        duration="5 Days / 4 Nights",
+        price="Starting from ₹28,999",
+        image="https://images.unsplash.com/photo-1563656157432-67560011e209?w=800&q=85"
+    )
+]
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "IRCTC API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+@api_router.get("/trains", response_model=List[Train])
+async def search_trains(
+    from_station: Optional[str] = Query(None),
+    to_station: Optional[str] = Query(None),
+    travel_date: Optional[str] = Query(None),
+    train_class: Optional[str] = Query(None)
+):
+    """Search trains based on filters"""
+    filtered_trains = TRAINS_DATA
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
+    if from_station:
+        filtered_trains = [t for t in filtered_trains if t.source.lower() == from_station.lower()]
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    if to_station:
+        filtered_trains = [t for t in filtered_trains if t.destination.lower() == to_station.lower()]
+    
+    return filtered_trains
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.get("/trains/{train_id}", response_model=Train)
+async def get_train_details(train_id: str):
+    """Get detailed information about a specific train"""
+    for train in TRAINS_DATA:
+        if train.id == train_id:
+            return train
+    return {"error": "Train not found"}
+
+@api_router.post("/bookings", response_model=BookingResponse)
+async def create_booking(booking: BookingRequest):
+    """Create a mock booking"""
+    # Find the train
+    train = None
+    for t in TRAINS_DATA:
+        if t.id == booking.train_id:
+            train = t
+            break
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    if not train:
+        return {"error": "Train not found"}
     
-    return status_checks
+    # Generate mock PNR and booking ID
+    pnr = f"PNR{uuid.uuid4().hex[:10].upper()}"
+    booking_id = str(uuid.uuid4())
+    
+    booking_response = BookingResponse(
+        booking_id=booking_id,
+        pnr=pnr,
+        status="CONFIRMED",
+        train_number=train.train_number,
+        train_name=train.train_name,
+        passenger_name=booking.passenger_name,
+        class_code=booking.class_code,
+        seat_number=booking.seat_number,
+        from_station=booking.from_station,
+        to_station=booking.to_station,
+        journey_date=booking.journey_date,
+        booking_time=datetime.now(timezone.utc).isoformat()
+    )
+    
+    return booking_response
+
+@api_router.get("/packages", response_model=List[HolidayPackage])
+async def get_holiday_packages():
+    """Get all holiday packages"""
+    return PACKAGES_DATA
 
 # Include the router in the main app
 app.include_router(api_router)
