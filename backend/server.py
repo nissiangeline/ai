@@ -264,6 +264,113 @@ TRAINS_DATA = [
             Station(code="MGS", name="Mughal Sarai", arrival_time="04:45", departure_time="05:00", day=2),
             Station(code="HWH", name="Howrah", arrival_time="11:20", day=2)
         ]
+    ),
+    Train(
+        id="9",
+        train_number="12759",
+        train_name="Charminar Express",
+        source="Hyderabad",
+        destination="Chennai Central",
+        departure_time="18:35",
+        arrival_time="06:20",
+        duration="11h 45m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=55, price=1100),
+            TrainClass(name="3rd AC", code="3A", available_seats=85, price=750),
+            TrainClass(name="Sleeper", code="SL", available_seats=125, price=350)
+        ],
+        route=[
+            Station(code="HYB", name="Hyderabad", departure_time="18:35", day=1),
+            Station(code="NLR", name="Nellore", arrival_time="01:20", departure_time="01:25", day=2),
+            Station(code="MAS", name="Chennai Central", arrival_time="06:20", day=2)
+        ]
+    ),
+    Train(
+        id="10",
+        train_number="12650",
+        train_name="Karnataka Sampark Kranti",
+        source="Hyderabad",
+        destination="New Delhi",
+        departure_time="15:50",
+        arrival_time="13:55",
+        duration="22h 05m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=32, price=3800),
+            TrainClass(name="2nd AC", code="2A", available_seats=62, price=2400),
+            TrainClass(name="3rd AC", code="3A", available_seats=92, price=1650)
+        ],
+        route=[
+            Station(code="HYB", name="Hyderabad", departure_time="15:50", day=1),
+            Station(code="NGP", name="Nagpur", arrival_time="23:35", departure_time="23:45", day=1),
+            Station(code="BPL", name="Bhopal", arrival_time="05:15", departure_time="05:25", day=2),
+            Station(code="NDLS", name="New Delhi", arrival_time="13:55", day=2)
+        ]
+    ),
+    Train(
+        id="11",
+        train_number="12163",
+        train_name="Chennai Duronto",
+        source="Chennai Central",
+        destination="Mumbai Central",
+        departure_time="20:25",
+        arrival_time="13:55",
+        duration="17h 30m",
+        days=["Mon", "Wed", "Fri"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=38, price=4200),
+            TrainClass(name="2nd AC", code="2A", available_seats=68, price=2900),
+            TrainClass(name="3rd AC", code="3A", available_seats=95, price=1950)
+        ],
+        route=[
+            Station(code="MAS", name="Chennai Central", departure_time="20:25", day=1),
+            Station(code="BZA", name="Vijayawada", arrival_time="03:15", departure_time="03:25", day=2),
+            Station(code="MMCT", name="Mumbai Central", arrival_time="13:55", day=2)
+        ]
+    ),
+    Train(
+        id="12",
+        train_number="12578",
+        train_name="Bagmati Express",
+        source="Bangalore",
+        destination="Hyderabad",
+        departure_time="21:15",
+        arrival_time="07:00",
+        duration="9h 45m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=58, price=950),
+            TrainClass(name="3rd AC", code="3A", available_seats=88, price=650),
+            TrainClass(name="Sleeper", code="SL", available_seats=118, price=295)
+        ],
+        route=[
+            Station(code="SBC", name="Bangalore", departure_time="21:15", day=1),
+            Station(code="GNT", name="Guntur", arrival_time="04:10", departure_time="04:15", day=2),
+            Station(code="HYB", name="Hyderabad", arrival_time="07:00", day=2)
+        ]
+    ),
+    Train(
+        id="13",
+        train_number="12434",
+        train_name="Chennai Rajdhani",
+        source="Chennai Central",
+        destination="New Delhi",
+        departure_time="15:50",
+        arrival_time="09:35",
+        duration="17h 45m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=42, price=5200),
+            TrainClass(name="2nd AC", code="2A", available_seats=72, price=3400),
+            TrainClass(name="3rd AC", code="3A", available_seats=98, price=2300)
+        ],
+        route=[
+            Station(code="MAS", name="Chennai Central", departure_time="15:50", day=1),
+            Station(code="BZA", name="Vijayawada", arrival_time="21:20", departure_time="21:30", day=1),
+            Station(code="NGP", name="Nagpur", arrival_time="05:15", departure_time="05:25", day=2),
+            Station(code="NDLS", name="New Delhi", arrival_time="09:35", day=2)
+        ]
     )
 ]
 
