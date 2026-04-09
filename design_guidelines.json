@@ -1,0 +1,96 @@
+{
+  "theme": "light",
+  "archetype": "Swiss & High-Contrast (Customized for Premium Authority)",
+  "colors": {
+    "primary": "#0B1F3A",
+    "accent": "#3BAFDA",
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "surfaceHover": "#F1F5F9",
+    "text": {
+      "main": "#0B1F3A",
+      "muted": "#475569",
+      "inverse": "#FFFFFF"
+    },
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit",
+      "body": "DM Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "label": "text-xs font-bold uppercase tracking-[0.2em]"
+    }
+  },
+  "spacing": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section": "py-20 md:py-32",
+    "card_padding": "p-6 sm:p-8"
+  },
+  "components": {
+    "header": {
+      "style": "Glassmorphism or solid white, sticky top-0, z-50. Must include Indian Railways logo (left), IRCTC logo (right), and Language Switcher (English/Hindi/Telugu).",
+      "shadow": "shadow-sm"
+    },
+    "hero": {
+      "layout": "Centered massive booking card over a subtle image/animated background. Must be visible without scrolling.",
+      "background_animation": "Subtle abstract floating cubes and wave-like shapes moving slowly. Use framer-motion with low opacity (10-20%) so it does not distract from the booking form."
+    },
+    "booking_card": {
+      "style": "Large, white background, soft shadow (shadow-2xl), rounded-3xl. High contrast fields.",
+      "fields": "From, To, Date, Class. Use Shadcn UI Select and Popover/Calendar for date.",
+      "button": "Prominent #3BAFDA background with white text, bold, large padding."
+    },
+    "train_results": {
+      "card_style": "White cards with rounded-2xl corners, soft shadows, border border-slate-100. Clean Omio-style layout.",
+      "content": "Train name/number, Departure/Arrival times (large font), Duration, Source/Destination, Seat availability, Price.",
+      "interaction": "'View Details' opens an expanded view or modal with full route timeline and stops."
+    },
+    "services_section": {
+      "style": "Circular icon buttons, highly legible labels below them. Hover effects: scale up slightly, color transition."
+    },
+    "holiday_packages": {
+      "card_style": "Premium travel cards, high-quality images (aspect-video), crisp typography, clean borders."
+    }
+  },
+  "motion": {
+    "hover": "transition-transform duration-300 ease-out hover:-translate-y-1 hover:shadow-lg",
+    "hero_cubes": "animate-pulse and slow translate-y floating animation via framer-motion",
+    "page_load": "Staggered fade-up for train search results and holiday packages."
+  },
+  "accessibility": {
+    "contrast": "Ensure all text against #0B1F3A is white. Ensure #3BAFDA buttons have high-contrast text.",
+    "interactive": "All clickable elements must have focus states (focus:ring-2 focus:ring-accent) and data-testid attributes.",
+    "fonts": "Use large base fonts (minimum 16px) for elderly users."
+  },
+  "media": {
+    "logos": {
+      "indian_railways": "/indian-railways-logo.png",
+      "irctc": "/irctc-logo.png"
+    },
+    "images": {
+      "hero_bg_train": "https://images.unsplash.com/photo-1760572938662-adffc9db226c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBoaWdoJTIwc3BlZWQlMjBwYXNzZW5nZXIlMjB0cmFpbnxlbnwwfHx8fDE3NzU3MTc2MTZ8MA&ixlib=rb-4.1.0&q=85",
+      "taj_mahal": "https://images.unsplash.com/photo-1567255097545-018d2b9c414c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHw0fHx0YWolMjBtYWhhbCUyMGluZGlhfGVufDB8fHx8MTc3NTcxNzYxNnww&ixlib=rb-4.1.0&q=85",
+      "kerala": "https://images.unsplash.com/photo-1694783079572-eaeff4bee78b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBiYWNrd2F0ZXJzJTIwaW5kaWF8ZW58MHx8fHwxNzc1NzE3NjE2fDA&ixlib=rb-4.1.0&q=85",
+      "train_platform": "https://images.unsplash.com/photo-1774474502890-2679371919d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBoaWdoJTIwc3BlZWQlMjBwYXNzZW5nZXIlMjB0cmFpbnxlbnwwfHx8fDE3NzU3MTc2MTZ8MA&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install framer-motion, lucide-react, and required shadcn components (calendar, popover, select, card, button, input, dialog).",
+    "Use Outfit for headings and DM Sans for body text.",
+    "The hero section MUST have the booking card front and center without scrolling. Use 'hero_bg_train' as a faint background image or part of a split layout, overlaying it with framer-motion floating cubes.",
+    "Ensure the language switcher handles state for 'English', 'Hindi', 'Telugu' and changes core text in the UI (mock the translations).",
+    "Train search results should be a static list of 5-10 pre-defined modern train cards that look like Omio/Trainline's UI.",
+    "Add interactive mock flows: selecting a train should show a seat selection or route details modal/view.",
+    "Do NOT use placeholder.com images. Use the provided unsplash URLs and assume logos are at the root '/'.",
+    "Ensure high accessibility: standard text contrast, large form fields, clear focus states.",
+    "Always use 'data-testid' on interactive elements."
+  ]
+}
