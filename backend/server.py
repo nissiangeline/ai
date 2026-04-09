@@ -436,6 +436,372 @@ TRAINS_DATA = [
             Station(code="BBS", name="Bhubaneswar", arrival_time="21:00", departure_time="21:10", day=1),
             Station(code="MAS", name="Chennai Central", arrival_time="04:45", day=2)
         ]
+    ),
+    # Additional Mumbai - Delhi trains
+    Train(
+        id="17",
+        train_name="August Kranti Rajdhani",
+        train_number="12953",
+        source="Mumbai Central",
+        destination="New Delhi",
+        departure_time="17:05",
+        arrival_time="09:10",
+        duration="16h 05m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=35, price=4100),
+            TrainClass(name="2nd AC", code="2A", available_seats=70, price=2700),
+            TrainClass(name="3rd AC", code="3A", available_seats=100, price=1850)
+        ],
+        route=[
+            Station(code="MMCT", name="Mumbai Central", departure_time="17:05", day=1),
+            Station(code="BRC", name="Vadodara", arrival_time="21:10", departure_time="21:15", day=1),
+            Station(code="RTM", name="Ratlam", arrival_time="01:25", departure_time="01:30", day=2),
+            Station(code="NDLS", name="New Delhi", arrival_time="09:10", day=2)
+        ]
+    ),
+    Train(
+        id="18",
+        train_name="Golden Temple Mail",
+        train_number="12903",
+        source="Mumbai Central",
+        destination="New Delhi",
+        departure_time="11:55",
+        arrival_time="08:15",
+        duration="20h 20m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=78, price=2400),
+            TrainClass(name="3rd AC", code="3A", available_seats=110, price=1650),
+            TrainClass(name="Sleeper", code="SL", available_seats=150, price=720)
+        ],
+        route=[
+            Station(code="MMCT", name="Mumbai Central", departure_time="11:55", day=1),
+            Station(code="ST", name="Surat", arrival_time="16:10", departure_time="16:15", day=1),
+            Station(code="ADI", name="Ahmedabad", arrival_time="19:45", departure_time="19:55", day=1),
+            Station(code="NDLS", name="New Delhi", arrival_time="08:15", day=2)
+        ]
+    ),
+    # Delhi - Bangalore trains
+    Train(
+        id="19",
+        train_name="Karnataka Express",
+        train_number="12627",
+        source="New Delhi",
+        destination="Bangalore",
+        departure_time="20:55",
+        arrival_time="05:55",
+        duration="33h 00m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=82, price=3200),
+            TrainClass(name="3rd AC", code="3A", available_seats=115, price=2200),
+            TrainClass(name="Sleeper", code="SL", available_seats=160, price=950)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="20:55", day=1),
+            Station(code="BPL", name="Bhopal", arrival_time="06:45", departure_time="06:55", day=2),
+            Station(code="NGP", name="Nagpur", arrival_time="16:20", departure_time="16:30", day=2),
+            Station(code="SBC", name="Bangalore", arrival_time="05:55", day=3)
+        ]
+    ),
+    Train(
+        id="20",
+        train_name="Rajdhani Express",
+        train_number="12430",
+        source="New Delhi",
+        destination="Bangalore",
+        departure_time="21:30",
+        arrival_time="05:00",
+        duration="31h 30m",
+        days=["Tue", "Thu", "Sat"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=45, price=5800),
+            TrainClass(name="2nd AC", code="2A", available_seats=88, price=3800),
+            TrainClass(name="3rd AC", code="3A", available_seats=122, price=2650)
+        ],
+        route=[
+            Station(code="NDLS", name="New Delhi", departure_time="21:30", day=1),
+            Station(code="BPL", name="Bhopal", arrival_time="08:15", departure_time="08:25", day=2),
+            Station(code="SBC", name="Bangalore", arrival_time="05:00", day=3)
+        ]
+    ),
+    # Mumbai - Bangalore trains
+    Train(
+        id="21",
+        train_name="Udyan Express",
+        train_number="11301",
+        source="Mumbai Central",
+        destination="Bangalore",
+        departure_time="08:05",
+        arrival_time="07:15",
+        duration="23h 10m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=72, price=2100),
+            TrainClass(name="3rd AC", code="3A", available_seats=105, price=1450),
+            TrainClass(name="Sleeper", code="SL", available_seats=145, price=625)
+        ],
+        route=[
+            Station(code="MMCT", name="Mumbai Central", departure_time="08:05", day=1),
+            Station(code="PNE", name="Pune", arrival_time="11:35", departure_time="11:45", day=1),
+            Station(code="SBC", name="Bangalore", arrival_time="07:15", day=2)
+        ]
+    ),
+    Train(
+        id="22",
+        train_name="Kanniyakumari Express",
+        train_number="16339",
+        source="Mumbai Central",
+        destination="Bangalore",
+        departure_time="13:20",
+        arrival_time="10:45",
+        duration="21h 25m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=68, price=1950),
+            TrainClass(name="3rd AC", code="3A", available_seats=98, price=1350),
+            TrainClass(name="Sleeper", code="SL", available_seats=138, price=580)
+        ],
+        route=[
+            Station(code="MMCT", name="Mumbai Central", departure_time="13:20", day=1),
+            Station(code="PNE", name="Pune", arrival_time="17:15", departure_time="17:25", day=1),
+            Station(code="SBC", name="Bangalore", arrival_time="10:45", day=2)
+        ]
+    ),
+    # Chennai - Bangalore trains
+    Train(
+        id="23",
+        train_name="Shatabdi Express",
+        train_number="12007",
+        source="Chennai Central",
+        destination="Bangalore",
+        departure_time="06:00",
+        arrival_time="11:15",
+        duration="5h 15m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="Executive Chair Car", code="EC", available_seats=30, price=1450),
+            TrainClass(name="Chair Car", code="CC", available_seats=65, price=950)
+        ],
+        route=[
+            Station(code="MAS", name="Chennai Central", departure_time="06:00", day=1),
+            Station(code="KPD", name="Katpadi", arrival_time="08:10", departure_time="08:15", day=1),
+            Station(code="SBC", name="Bangalore", arrival_time="11:15", day=1)
+        ]
+    ),
+    Train(
+        id="24",
+        train_name="Brindavan Express",
+        train_number="12640",
+        source="Chennai Central",
+        destination="Bangalore",
+        departure_time="07:40",
+        arrival_time="14:45",
+        duration="7h 05m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="Chair Car", code="CC", available_seats=80, price=720),
+            TrainClass(name="2nd Sitting", code="2S", available_seats=120, price=350)
+        ],
+        route=[
+            Station(code="MAS", name="Chennai Central", departure_time="07:40", day=1),
+            Station(code="AJJ", name="Arakkonam", arrival_time="09:05", departure_time="09:10", day=1),
+            Station(code="SBC", name="Bangalore", arrival_time="14:45", day=1)
+        ]
+    ),
+    # Bangalore - Chennai trains
+    Train(
+        id="25",
+        train_name="Lalbagh Express",
+        train_number="12607",
+        source="Bangalore",
+        destination="Chennai Central",
+        departure_time="06:45",
+        arrival_time="13:00",
+        duration="6h 15m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="3rd AC", code="3A", available_seats=95, price=850),
+            TrainClass(name="Sleeper", code="SL", available_seats=135, price=380),
+            TrainClass(name="2nd Sitting", code="2S", available_seats=100, price=185)
+        ],
+        route=[
+            Station(code="SBC", name="Bangalore", departure_time="06:45", day=1),
+            Station(code="JTJ", name="Jolarpettai", arrival_time="09:30", departure_time="09:35", day=1),
+            Station(code="MAS", name="Chennai Central", arrival_time="13:00", day=1)
+        ]
+    ),
+    # Hyderabad - Bangalore trains
+    Train(
+        id="26",
+        train_name="Kacheguda Express",
+        train_number="12785",
+        source="Hyderabad",
+        destination="Bangalore",
+        departure_time="17:40",
+        arrival_time="05:15",
+        duration="11h 35m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=66, price=1150),
+            TrainClass(name="3rd AC", code="3A", available_seats=96, price=790),
+            TrainClass(name="Sleeper", code="SL", available_seats=132, price=350)
+        ],
+        route=[
+            Station(code="HYB", name="Hyderabad", departure_time="17:40", day=1),
+            Station(code="GTL", name="Guntakal", arrival_time="22:15", departure_time="22:20", day=1),
+            Station(code="SBC", name="Bangalore", arrival_time="05:15", day=2)
+        ]
+    ),
+    Train(
+        id="27",
+        train_name="Rayalaseema Express",
+        train_number="17643",
+        source="Hyderabad",
+        destination="Bangalore",
+        departure_time="18:55",
+        arrival_time="06:45",
+        duration="11h 50m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="3rd AC", code="3A", available_seats=88, price=750),
+            TrainClass(name="Sleeper", code="SL", available_seats=128, price=330)
+        ],
+        route=[
+            Station(code="HYB", name="Hyderabad", departure_time="18:55", day=1),
+            Station(code="DHNE", name="Dhone", arrival_time="23:40", departure_time="23:45", day=1),
+            Station(code="SBC", name="Bangalore", arrival_time="06:45", day=2)
+        ]
+    ),
+    # Chennai - Hyderabad trains
+    Train(
+        id="28",
+        train_name="Chennai Express",
+        train_number="12603",
+        source="Chennai Central",
+        destination="Hyderabad",
+        departure_time="05:55",
+        arrival_time="18:00",
+        duration="12h 05m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=75, price=1200),
+            TrainClass(name="3rd AC", code="3A", available_seats=108, price=820),
+            TrainClass(name="Sleeper", code="SL", available_seats=148, price=365)
+        ],
+        route=[
+            Station(code="MAS", name="Chennai Central", departure_time="05:55", day=1),
+            Station(code="GDR", name="Gudur", arrival_time="09:20", departure_time="09:25", day=1),
+            Station(code="NLR", name="Nellore", arrival_time="10:45", departure_time="10:50", day=1),
+            Station(code="HYB", name="Hyderabad", arrival_time="18:00", day=1)
+        ]
+    ),
+    Train(
+        id="29",
+        train_name="Narayanadri Express",
+        train_number="17487",
+        source="Chennai Central",
+        destination="Hyderabad",
+        departure_time="20:40",
+        arrival_time="07:50",
+        duration="11h 10m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="3rd AC", code="3A", available_seats=92, price=780),
+            TrainClass(name="Sleeper", code="SL", available_seats=136, price=345)
+        ],
+        route=[
+            Station(code="MAS", name="Chennai Central", departure_time="20:40", day=1),
+            Station(code="RU", name="Renigunta", arrival_time="23:50", departure_time="23:55", day=1),
+            Station(code="HYB", name="Hyderabad", arrival_time="07:50", day=2)
+        ]
+    ),
+    # Kolkata - Delhi trains
+    Train(
+        id="30",
+        train_name="Sealdah Rajdhani",
+        train_number="12313",
+        source="Kolkata",
+        destination="New Delhi",
+        departure_time="16:55",
+        arrival_time="10:05",
+        duration="17h 10m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=48, price=3700),
+            TrainClass(name="2nd AC", code="2A", available_seats=85, price=2450),
+            TrainClass(name="3rd AC", code="3A", available_seats=118, price=1700)
+        ],
+        route=[
+            Station(code="SDAH", name="Kolkata", departure_time="16:55", day=1),
+            Station(code="PNBE", name="Patna", arrival_time="23:45", departure_time="23:55", day=1),
+            Station(code="NDLS", name="New Delhi", arrival_time="10:05", day=2)
+        ]
+    ),
+    Train(
+        id="31",
+        train_name="Kolkata Rajdhani",
+        train_number="12305",
+        source="Kolkata",
+        destination="New Delhi",
+        departure_time="16:35",
+        arrival_time="09:55",
+        duration="17h 20m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="1st AC", code="1A", available_seats=44, price=3650),
+            TrainClass(name="2nd AC", code="2A", available_seats=80, price=2400),
+            TrainClass(name="3rd AC", code="3A", available_seats=112, price=1680)
+        ],
+        route=[
+            Station(code="HWH", name="Kolkata", departure_time="16:35", day=1),
+            Station(code="DHN", name="Dhanbad", arrival_time="20:15", departure_time="20:20", day=1),
+            Station(code="NDLS", name="New Delhi", arrival_time="09:55", day=2)
+        ]
+    ),
+    # Mumbai - Chennai trains
+    Train(
+        id="32",
+        train_name="Chennai Mail",
+        train_number="12163",
+        source="Mumbai Central",
+        destination="Chennai Central",
+        departure_time="21:35",
+        arrival_time="04:55",
+        duration="31h 20m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="2nd AC", code="2A", available_seats=76, price=2600),
+            TrainClass(name="3rd AC", code="3A", available_seats=110, price=1800),
+            TrainClass(name="Sleeper", code="SL", available_seats=152, price=780)
+        ],
+        route=[
+            Station(code="MMCT", name="Mumbai Central", departure_time="21:35", day=1),
+            Station(code="PNE", name="Pune", arrival_time="01:10", departure_time="01:20", day=2),
+            Station(code="BZA", name="Vijayawada", arrival_time="16:40", departure_time="16:50", day=2),
+            Station(code="MAS", name="Chennai Central", arrival_time="04:55", day=3)
+        ]
+    ),
+    Train(
+        id="33",
+        train_name="Dadar Express",
+        train_number="11041",
+        source="Mumbai Central",
+        destination="Chennai Central",
+        departure_time="06:25",
+        arrival_time="12:45",
+        duration="30h 20m",
+        days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        classes=[
+            TrainClass(name="3rd AC", code="3A", available_seats=102, price=1750),
+            TrainClass(name="Sleeper", code="SL", available_seats=145, price=760)
+        ],
+        route=[
+            Station(code="DR", name="Mumbai Central", departure_time="06:25", day=1),
+            Station(code="PNE", name="Pune", arrival_time="09:50", departure_time="10:00", day=1),
+            Station(code="MAS", name="Chennai Central", arrival_time="12:45", day=2)
+        ]
     )
 ]
 
